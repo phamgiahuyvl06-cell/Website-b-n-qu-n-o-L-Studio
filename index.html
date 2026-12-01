@@ -96,28 +96,36 @@
 
     <section class="categories section-wrap" id="danh-muc">
       <div class="section-heading">
-        <div><p class="eyebrow">Tìm phong cách của bạn</p><h2>Mặc đẹp, theo cách <em>riêng.</em></h2></div>
+        <div><p class="eyebrow">Từ trang phục đến món đồ hoàn thiện phong cách</p><h2>Mặc đẹp, theo cách <em>riêng.</em></h2></div>
         <a class="text-link" href="#san-pham">Xem tất cả <svg class="icon"><use href="#icon-arrow"></use></svg></a>
       </div>
       <div class="category-grid">
         <button class="category-card" type="button" data-category="Áo">
           <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=900&q=85" alt="Áo kiểu màu trung tính">
-          <span class="category-shade"></span><span class="category-title">Áo <small>06 thiết kế</small></span><span class="category-arrow"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+          <span class="category-shade"></span><span class="category-title">Áo <small data-category-count="Áo">Sản phẩm</small></span><span class="category-arrow"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
         </button>
         <button class="category-card" type="button" data-category="Váy">
           <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85" alt="Váy nữ thanh lịch">
-          <span class="category-shade"></span><span class="category-title">Váy <small>03 thiết kế</small></span><span class="category-arrow"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+          <span class="category-shade"></span><span class="category-title">Váy <small data-category-count="Váy">Sản phẩm</small></span><span class="category-arrow"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
         </button>
         <button class="category-card" type="button" data-category="Quần">
           <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85" alt="Quần ống rộng tối giản">
-          <span class="category-shade"></span><span class="category-title">Quần <small>03 thiết kế</small></span><span class="category-arrow"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+          <span class="category-shade"></span><span class="category-title">Quần <small data-category-count="Quần">Sản phẩm</small></span><span class="category-arrow"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+        </button>
+        <button class="category-card" type="button" data-category="Giày dép">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85" alt="Giày thể thao phong cách tối giản">
+          <span class="category-shade"></span><span class="category-title">Giày dép <small data-category-count="Giày dép">Sản phẩm</small></span><span class="category-arrow"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
+        </button>
+        <button class="category-card" type="button" data-category="Túi xách">
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85" alt="Túi xách thanh lịch">
+          <span class="category-shade"></span><span class="category-title">Túi xách <small data-category-count="Túi xách">Sản phẩm</small></span><span class="category-arrow"><svg class="icon"><use href="#icon-arrow"></use></svg></span>
         </button>
       </div>
     </section>
 
     <section class="products-section section-wrap" id="san-pham">
       <div class="section-heading product-heading">
-        <div><p class="eyebrow">Được yêu thích nhất</p><h2>Những món đồ <em>đáng yêu.</em></h2></div>
+        <div><p class="eyebrow">Từ đồ mặc hằng ngày đến ngày vận động</p><h2>Tìm món đồ <em>hợp nhịp bạn.</em></h2></div>
         <div class="product-controls">
           <div class="gender-filter-list" role="group" aria-label="Lọc sản phẩm theo bộ sưu tập">
             <button class="gender-filter-chip is-active" type="button" data-gender-filter="Tất cả">Tất cả</button>
@@ -129,8 +137,19 @@
             <button class="filter-chip" type="button" data-filter="Áo">Áo</button>
             <button class="filter-chip" type="button" data-filter="Váy">Váy</button>
             <button class="filter-chip" type="button" data-filter="Quần">Quần</button>
+            <button class="filter-chip" type="button" data-filter="Thể thao">Thể thao</button>
+            <button class="filter-chip" type="button" data-filter="Giày dép">Giày dép</button>
+            <button class="filter-chip" type="button" data-filter="Túi xách">Túi xách</button>
+            <button class="filter-chip" type="button" data-filter="Phụ kiện">Phụ kiện</button>
           </div>
-          <button class="text-link all-products-link" type="button" data-filter="Tất cả">Xem tất cả <svg class="icon"><use href="#icon-arrow"></use></svg></button>
+          <label class="sort-control">Sắp xếp
+            <select id="sort-products" aria-label="Sắp xếp sản phẩm">
+              <option value="featured">Nổi bật</option>
+              <option value="newest">Mới nhất</option>
+              <option value="price-asc">Giá thấp đến cao</option>
+              <option value="price-desc">Giá cao đến thấp</option>
+            </select>
+          </label>
         </div>
       </div>
       <p class="results-message" aria-live="polite"></p>
@@ -157,6 +176,72 @@
       <div class="story-decoration" aria-hidden="true">LÁ<br>STUDIO</div>
     </section>
 
+    <section class="support-section section-wrap" id="ho-tro">
+      <div class="section-heading">
+        <div><p class="eyebrow">Lá luôn sẵn lòng giúp bạn</p><h2>Hỗ trợ <em>mua sắm.</em></h2></div>
+        <p class="support-intro">Thông tin nhanh về kích cỡ, giao hàng và đổi trả. Chọn câu hỏi để xem hướng dẫn chi tiết.</p>
+      </div>
+      <div class="support-layout">
+        <div class="faq-list">
+          <details class="faq-item" id="bang-size" open>
+            <summary><span class="faq-number">01</span><span class="faq-question">Chọn kích cỡ như thế nào?</span><svg class="icon faq-toggle"><use href="#icon-plus"></use></svg></summary>
+            <div class="faq-answer">
+              <p>Bảng dưới đây là số đo cơ thể tham khảo (cm). Hãy đo vòng ngực, eo và hông tại vị trí lớn nhất; nếu nằm giữa hai cỡ, bạn có thể chọn cỡ lớn hơn để mặc thoải mái.</p>
+              <div class="size-table-wrap">
+                <table class="size-table">
+                  <thead><tr><th>Cỡ</th><th>Nữ · ngực</th><th>Nữ · eo</th><th>Nam · ngực</th><th>Nam · eo</th></tr></thead>
+                  <tbody>
+                    <tr><th>S</th><td>80–84</td><td>62–66</td><td>86–90</td><td>70–74</td></tr>
+                    <tr><th>M</th><td>84–88</td><td>66–70</td><td>90–96</td><td>74–80</td></tr>
+                    <tr><th>L</th><td>88–94</td><td>70–76</td><td>96–102</td><td>80–86</td></tr>
+                    <tr><th>XL</th><td>94–100</td><td>76–82</td><td>102–108</td><td>86–92</td></tr>
+                    <tr><th>XXL</th><td>—</td><td>—</td><td>108–114</td><td>92–98</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="faq-note">Số đo có thể khác theo phom của từng thiết kế. Với giày dép, hãy đối chiếu cỡ đang mang với các size hiển thị ở thẻ sản phẩm.</p>
+            </div>
+          </details>
+          <details class="faq-item" id="giao-hang">
+            <summary><span class="faq-number">02</span><span class="faq-question">Phí và thời gian giao hàng ra sao?</span><svg class="icon faq-toggle"><use href="#icon-plus"></use></svg></summary>
+            <div class="faq-answer">
+              <p>Đơn hàng từ 699.000đ được miễn phí giao hàng theo ưu đãi hiển thị trên trang. Với đơn thấp hơn, phí vận chuyển sẽ được thông báo khi xác nhận đơn.</p>
+              <p>Thời gian và phí cụ thể phụ thuộc địa chỉ nhận hàng. Website hiện là bản minh họa, chưa kết nối hãng vận chuyển hoặc tính phí tự động.</p>
+            </div>
+          </details>
+          <details class="faq-item" id="doi-tra">
+            <summary><span class="faq-number">03</span><span class="faq-question">Tôi có thể đổi hoặc trả sản phẩm không?</span><svg class="icon faq-toggle"><use href="#icon-plus"></use></svg></summary>
+            <div class="faq-answer">
+              <p>Chính sách mẫu của Lá hỗ trợ yêu cầu đổi trả trong vòng 15 ngày kể từ khi nhận hàng. Sản phẩm cần còn nguyên tem nhãn, chưa qua sử dụng và có đầy đủ bao bì.</p>
+              <p>Vui lòng liên hệ Lá trước khi gửi hàng để được hướng dẫn. Đây là nội dung minh họa cho bài tập, chưa phải chính sách giao dịch thực tế.</p>
+            </div>
+          </details>
+          <details class="faq-item" id="thanh-toan">
+            <summary><span class="faq-number">04</span><span class="faq-question">Thanh toán và theo dõi đơn hàng thế nào?</span><svg class="icon faq-toggle"><use href="#icon-plus"></use></svg></summary>
+            <div class="faq-answer">
+              <p>Giỏ hàng hiện hỗ trợ thêm, xóa và cập nhật số lượng sản phẩm. Nút thanh toán chỉ hiển thị thông báo mô phỏng; website chưa tạo đơn, chưa kết nối cổng thanh toán hay gửi email xác nhận.</p>
+              <p>Vì vậy, bạn không cần và không nên nhập thông tin thẻ hoặc dữ liệu thanh toán thật trên bản demo này.</p>
+            </div>
+          </details>
+          <details class="faq-item" id="thong-tin-san-pham">
+            <summary><span class="faq-number">05</span><span class="faq-question">Xem chất liệu, màu sắc và kích cỡ ở đâu?</span><svg class="icon faq-toggle"><use href="#icon-plus"></use></svg></summary>
+            <div class="faq-answer">
+              <p>Mỗi thẻ sản phẩm hiển thị chất liệu, các màu và kích cỡ mẫu. Hình ảnh, giá và thông tin sản phẩm được dùng để minh họa giao diện; vui lòng xem hướng dẫn size ở trên trước khi chọn.</p>
+            </div>
+          </details>
+        </div>
+        <aside class="support-card" id="lien-he-ho-tro">
+          <span class="support-card-kicker">Cần trò chuyện thêm?</span>
+          <h3>Chúng mình ở đây để giúp.</h3>
+          <p>Gửi câu hỏi cho Lá về sản phẩm hoặc cách sử dụng website.</p>
+          <a class="support-contact-link" href="mailto:hello@lastudio.vn"><span>Email</span><strong>hello@lastudio.vn</strong><svg class="icon"><use href="#icon-arrow"></use></svg></a>
+          <a class="support-contact-link" href="tel:0901234567"><span>Điện thoại</span><strong>090 123 45 67</strong><svg class="icon"><use href="#icon-arrow"></use></svg></a>
+          <small>Thông tin liên hệ trên là dữ liệu mẫu của website bài tập.</small>
+        </aside>
+      </div>
+      <p class="support-disclaimer">Các thông tin chính sách, số đo và liên hệ tại đây chỉ phục vụ mục đích minh họa cho đề tài cá nhân.</p>
+    </section>
+
     <section class="newsletter section-wrap">
       <div><p class="eyebrow">Lá thư từ chúng mình</p><h2>Một chút dịu dàng<br>trong hộp thư <em>bạn.</em></h2></div>
       <form class="newsletter-form">
@@ -174,8 +259,8 @@
         <p>Thời trang dịu lành<br>cho những ngày rất riêng.</p>
       </div>
       <div class="footer-column"><h3>Khám phá</h3><a href="#san-pham">Sản phẩm mới</a><a href="#danh-muc">Danh mục</a><a href="#ve-chung-toi">Câu chuyện Lá</a></div>
-      <div class="footer-column"><h3>Hỗ trợ</h3><a href="#footer">Hướng dẫn chọn size</a><a href="#footer">Chính sách đổi trả</a><a href="#footer">Liên hệ với Lá</a></div>
-      <div class="footer-contact"><h3>Ghé thăm chúng mình</h3><p>18 Nguyễn Trãi, Q.1, TP. Hồ Chí Minh</p><a href="mailto:hello@lastudio.vn">hello@lastudio.vn</a><a href="tel:0901234567">090 123 45 67</a></div>
+      <div class="footer-column footer-support"><h3>Hỗ trợ</h3><a href="#ho-tro">Câu hỏi thường gặp</a><a href="#bang-size">Hướng dẫn chọn size</a><a href="#giao-hang">Giao hàng</a><a href="#doi-tra">Đổi trả</a><a href="#thanh-toan">Thanh toán & đơn hàng</a><a href="#lien-he-ho-tro">Liên hệ với Lá</a></div>
+      <div class="footer-contact" id="lien-he"><h3>Ghé thăm chúng mình</h3><p>18 Nguyễn Trãi, Q.1, TP. Hồ Chí Minh</p><a href="mailto:hello@lastudio.vn">hello@lastudio.vn</a><a href="tel:0901234567">090 123 45 67</a></div>
     </div>
     <div class="footer-bottom"><span>© 2025 Lá Studio. Một bài tập cá nhân với thật nhiều yêu thương.</span><span>Instagram&nbsp;&nbsp;&nbsp; Pinterest&nbsp;&nbsp;&nbsp; Facebook</span></div>
   </footer>
