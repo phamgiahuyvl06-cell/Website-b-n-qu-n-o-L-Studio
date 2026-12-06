@@ -58,6 +58,8 @@ let searchTerm = "";
 let wishlistOnly = false;
 let cart = [];
 const favorites = new Set();
+const selectedColors = new Map();
+const selectedSizes = new Map();
 let toastTimer;
 
 function formatPrice(price) {
@@ -80,8 +82,12 @@ function renderProducts() {
   productGrid.innerHTML = filtered.map((product) => {
     const badge = product.badge ? `<span class="product-badge">${product.badge}</span>` : "";
     const oldPrice = product.oldPrice ? `<del>${formatPrice(product.oldPrice)}</del>` : "";
-    const swatches = product.colors.map((color) => `<span class="swatch" style="background:${color}" aria-label="Màu sản phẩm"></span>`).join("");
-    const sizes = product.sizes.map((size) => `<span class="size-option">${size}</span>`).join("");
+    const selectedColor = selectedColors.get(product.id) || product.colors[0];
+    const selectedSize = selectedSizes.get(product.id) || product.sizes[0];
+    const swatches = product.colors.map((color, index) => `
+      <button class="swatch" type="button" style="--swatch-color:${color}" data-color="${color}" data-product-id="${product.id}" aria-label="Chọn màu ${index + 1} (${color}) cho ${product.name}" aria-pressed="${color === selectedColor}"></button>
+    `).join("");
+    const sizes = product.sizes.map((size) => `<button class="size-option" type="button" data-size="${size}" data-product-id="${product.id}" aria-label="Chọn cỡ ${size} cho ${product.name}" aria-pressed="${size === selectedSize}">${size}</button>`).join("");
     return `
       <article class="product-card">
         <div class="product-image-wrap">
@@ -98,7 +104,7 @@ function renderProducts() {
           <div class="product-meta"><h3 class="product-name">${product.name}</h3><p class="product-price">${formatPrice(product.price)} ${oldPrice}</p></div>
           <p class="product-category">${product.gender} · ${product.description}</p>
           <div class="product-rating" aria-label="Đánh giá ${product.rating} trên 5"><span class="rating-stars" aria-hidden="true">★★★★★</span><span>${product.rating} · ${product.reviews} đánh giá</span></div>
-          <div class="product-options"><div class="swatches" aria-label="Màu sắc">${swatches}</div><div class="size-list" aria-label="Kích cỡ">${sizes}</div></div>
+          <div class="product-options"><div class="swatches" role="group" aria-label="Chọn màu cho ${product.name}">${swatches}</div><div class="size-list" role="group" aria-label="Chọn cỡ cho ${product.name}">${sizes}</div></div>
         </div>
       </article>`;
   }).join("");
@@ -138,13 +144,15 @@ function updateCart() {
       <div class="cart-line-info">
         <strong>${item.name}</strong>
         <span>${item.description}</span>
+        <span class="cart-selected-color" aria-label="Màu đã chọn ${item.selectedColor}"><span class="cart-color-dot" style="--swatch-color:${item.selectedColor}" aria-hidden="true"></span>Màu đã chọn</span>
+        <span>Cỡ ${item.selectedSize}</span>
         <div class="quantity-control">
-          <button type="button" data-quantity-id="${item.id}" data-change="-1" aria-label="Giảm số lượng"><svg class="icon"><use href="#icon-minus"></use></svg></button>
+          <button type="button" data-quantity-id="${item.id}" data-quantity-color="${item.selectedColor}" data-quantity-size="${item.selectedSize}" data-change="-1" aria-label="Giảm số lượng"><svg class="icon"><use href="#icon-minus"></use></svg></button>
           <span>${item.quantity}</span>
-          <button type="button" data-quantity-id="${item.id}" data-change="1" aria-label="Tăng số lượng"><svg class="icon"><use href="#icon-plus"></use></svg></button>
+          <button type="button" data-quantity-id="${item.id}" data-quantity-color="${item.selectedColor}" data-quantity-size="${item.selectedSize}" data-change="1" aria-label="Tăng số lượng"><svg class="icon"><use href="#icon-plus"></use></svg></button>
         </div>
       </div>
-      <div class="cart-line-end"><strong>${formatPrice(item.price * item.quantity)}</strong><button class="remove-item" type="button" data-remove-id="${item.id}">Xóa</button></div>
+      <div class="cart-line-end"><strong>${formatPrice(item.price * item.quantity)}</strong><button class="remove-item" type="button" data-remove-id="${item.id}" data-remove-color="${item.selectedColor}" data-remove-size="${item.selectedSize}" aria-label="Xóa ${item.name} màu ${item.selectedColor}, cỡ ${item.selectedSize}">Xóa</button></div>
     </div>`).join("");
   document.querySelector(".cart-subtotal strong").textContent = formatPrice(cart.reduce((total, item) => total + item.price * item.quantity, 0));
   const isEmpty = cart.length === 0;
@@ -152,12 +160,14 @@ function updateCart() {
   cartFooter.classList.toggle("is-hidden", isEmpty);
 }
 
-function addToCart(id) {
+function addToCart(id, selectedColor, selectedSize) {
   const product = products.find((item) => item.id === Number(id));
   if (!product) return;
-  const existing = cart.find((item) => item.id === product.id);
+  const color = selectedColor || product.colors[0];
+  const size = selectedSize || product.sizes[0];
+  const existing = cart.find((item) => item.id === product.id && item.selectedColor === color && item.selectedSize === size);
   if (existing) existing.quantity += 1;
-  else cart.push({ ...product, quantity: 1 });
+  else cart.push({ ...product, selectedColor: color, selectedSize: size, quantity: 1 });
   updateCart();
   showToast(`${product.name} đã được thêm vào giỏ hàng`);
 }
@@ -178,9 +188,30 @@ function setCartOpen(isOpen) {
 }
 
 productGrid.addEventListener("click", (event) => {
+  const swatchButton = event.target.closest(".swatch");
+  const sizeButton = event.target.closest(".size-option");
   const addButton = event.target.closest("[data-add-id]");
   const favoriteButton = event.target.closest("[data-favorite-id]");
-  if (addButton) addToCart(addButton.dataset.addId);
+  if (sizeButton) {
+    const productCard = sizeButton.closest(".product-card");
+    productCard.querySelectorAll(".size-option").forEach((size) => {
+      size.setAttribute("aria-pressed", String(size === sizeButton));
+    });
+    selectedSizes.set(Number(sizeButton.dataset.productId), sizeButton.dataset.size);
+    return;
+  }
+  if (swatchButton) {
+    const productCard = swatchButton.closest(".product-card");
+    productCard.querySelectorAll(".swatch").forEach((swatch) => {
+      swatch.setAttribute("aria-pressed", String(swatch === swatchButton));
+    });
+    selectedColors.set(Number(swatchButton.dataset.productId), swatchButton.dataset.color);
+    return;
+  }
+  if (addButton) {
+    const productId = Number(addButton.dataset.addId);
+    addToCart(addButton.dataset.addId, selectedColors.get(productId), selectedSizes.get(productId));
+  }
   if (favoriteButton) {
     const id = Number(favoriteButton.dataset.favoriteId);
     if (favorites.has(id)) favorites.delete(id);
@@ -199,14 +230,14 @@ cartItems.addEventListener("click", (event) => {
   const quantityButton = event.target.closest("[data-quantity-id]");
   const removeButton = event.target.closest("[data-remove-id]");
   if (quantityButton) {
-    const item = cart.find((entry) => entry.id === Number(quantityButton.dataset.quantityId));
+    const item = cart.find((entry) => entry.id === Number(quantityButton.dataset.quantityId) && entry.selectedColor === quantityButton.dataset.quantityColor && entry.selectedSize === quantityButton.dataset.quantitySize);
     if (!item) return;
     item.quantity += Number(quantityButton.dataset.change);
-    if (item.quantity <= 0) cart = cart.filter((entry) => entry.id !== item.id);
+    if (item.quantity <= 0) cart = cart.filter((entry) => entry.id !== item.id || entry.selectedColor !== item.selectedColor || entry.selectedSize !== item.selectedSize);
     updateCart();
   }
   if (removeButton) {
-    cart = cart.filter((entry) => entry.id !== Number(removeButton.dataset.removeId));
+    cart = cart.filter((entry) => entry.id !== Number(removeButton.dataset.removeId) || entry.selectedColor !== removeButton.dataset.removeColor || entry.selectedSize !== removeButton.dataset.removeSize);
     updateCart();
   }
 });
